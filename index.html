@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Araç Filosu | Yolcu</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">YOLCU<span>.</span></a>
+      <nav>
+        <a href="index.html" class="active">Araç Filosu</a>
+        <a href="arac-detay.html">Araç Detayı</a>
+        <a href="kiralama.html">Kiralama Formu</a>
+        <a href="fiyatlar.html">Fiyat Tablosu</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <p class="eyebrow">YOLCULUĞUNUZ BURADA BAŞLAR</p>
+      <h1>Yolun keyfini<br>özgürce çıkarın.</h1>
+      <p class="hero-text">İhtiyacınıza uygun aracı seçin, kolayca kiralayın ve yola çıkın.</p>
+    </div>
+  </section>
+
+  <main class="container page">
+    <p class="eyebrow">ARAÇLARIMIZ</p>
+    <h1>Araç Filosu</h1>
+    <p class="lead">Size uygun aracı seçin. Detay sayfasında aracın özelliklerini inceleyebilirsiniz.</p>
+
+    <div class="fleet-layout">
+      <aside class="filter-panel" id="filter-panel">
+        <div class="filter-head">
+          <h3>Filtrele</h3>
+          <button type="button" id="reset-filters" class="link-button">Temizle</button>
+        </div>
+
+        <div class="filter-section">
+          <h4>Vites</h4>
+          <div id="filter-gear" class="check-list"></div>
+        </div>
+
+        <div class="filter-section">
+          <h4>Yakıt</h4>
+          <div id="filter-fuel" class="check-list"></div>
+        </div>
+
+        <div class="filter-section">
+          <h4>Maks. Günlük Fiyat</h4>
+          <div class="price-values">
+            <span id="price-min-label"></span>
+            <span id="price-max-label"></span>
+          </div>
+          <input type="range" id="filter-price" class="price-range">
+        </div>
+
+        <div class="filter-section">
+          <h4>Koltuk Sayısı</h4>
+          <div id="filter-seats" class="check-list"></div>
+        </div>
+
+        <div class="filter-section">
+          <h4>Araç Markası</h4>
+          <div id="filter-brand" class="check-list"></div>
+        </div>
+
+        <div class="filter-section">
+          <h4>Araç Modeli</h4>
+          <div id="filter-model" class="check-list scroll"></div>
+        </div>
+      </aside>
+
+      <section class="fleet-results">
+        <div class="results-bar">
+          <p><strong id="result-count">0</strong> araç bulundu</p>
+          <label class="sort-box">
+            <span>Sırala:</span>
+            <select id="sort-select">
+              <option value="recommended">Önerilen</option>
+              <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+              <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+            </select>
+          </label>
+        </div>
+
+        <p id="no-results" class="no-results" hidden>Seçtiğiniz kriterlere uygun araç bulunamadı.</p>
+        <div class="car-list" id="car-list"></div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="container">© 2026 Yolcu Araç Kiralama. Tüm hakları saklıdır.</div></footer>
+</body>
+</html>

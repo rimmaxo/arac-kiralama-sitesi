@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiyat Tablosu | Yolcu</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">YOLCU<span>.</span></a>
+      <nav>
+        <a href="index.html">Araç Filosu</a>
+        <a href="arac-detay.html">Araç Detayı</a>
+        <a href="kiralama.html">Kiralama Formu</a>
+        <a href="fiyatlar.html" class="active">Fiyat Tablosu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <p class="eyebrow">ÜCRETLENDİRME</p>
+    <h1>Günlük / Haftalık Fiyat Tablosu</h1>
+    <p class="lead">Araçların kiralama sürelerine göre örnek fiyatları.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Araç</th><th>Günlük</th><th>Haftalık</th><th>Vites</th><th>Yakıt</th><th>Koltuk</th><th>Durum</th><th>İşlem</th></tr></thead>
+        <tbody id="price-table-body"></tbody>
+      </table>
+    </div>
+    <a class="button" href="kiralama.html">Kiralama Formuna Git</a>
+  </main>
+  <footer><div class="container">© 2026 Yolcu Araç Kiralama. Tüm hakları saklıdır.</div></footer>
+</body>
+</html>

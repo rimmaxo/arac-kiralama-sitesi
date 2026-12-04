@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiralama Formu | Yolcu</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">YOLCU<span>.</span></a>
+      <nav>
+        <a href="index.html">Araç Filosu</a>
+        <a href="arac-detay.html">Araç Detayı</a>
+        <a href="kiralama.html" class="active">Kiralama Formu</a>
+        <a href="fiyatlar.html">Fiyat Tablosu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page narrow">
+    <p class="eyebrow">REZERVASYON</p>
+    <h1>Kiralama Formu</h1>
+    <p class="lead">Bilgilerinizi girin, kiralama talebinizi oluşturun.</p>
+
+    <form id="rental-form" class="rental-form" novalidate>
+      <div class="form-field">
+        <label for="full-name">Ad Soyad</label>
+        <input type="text" id="full-name" placeholder="Adınız ve soyadınız" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="email">E-posta</label>
+          <input type="email" id="email" placeholder="ornek@mail.com" required>
+        </div>
+        <div class="form-field">
+          <label for="phone">Telefon</label>
+          <input type="tel" id="phone" placeholder="05XXXXXXXXX" inputmode="numeric" autocomplete="tel" maxlength="11" minlength="11" pattern="0[0-9]{10}" title="Telefon numarası 0 ile başlamalı ve toplam 11 rakam olmalıdır." required>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>Araç Seçimi</label>
+        <input type="hidden" id="car-select">
+        <div class="car-dropdown" id="car-dropdown">
+          <button type="button" class="car-dropdown-btn" id="car-dropdown-btn">Müsait bir araç seçiniz...</button>
+          <div class="car-dropdown-list" id="car-dropdown-list" hidden></div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="start-date">Alış Tarihi</label>
+          <input type="date" id="start-date" required>
+        </div>
+        <div class="form-field">
+          <label for="end-date">Teslim Tarihi</label>
+          <input type="date" id="end-date" required>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="note">Ek Not <span class="label-optional">(isteğe bağlı)</span></label>
+        <textarea id="note" rows="3" placeholder="Varsa eklemek istedikleriniz..."></textarea>
+      </div>
+
+      <button class="button submit-btn" type="submit">Kiralama Talebi Oluştur</button>
+      <p id="form-message" class="form-message" aria-live="polite" hidden></p>
+    </form>
+  </main>
+  <footer><div class="container">© 2026 Yolcu Araç Kiralama. Tüm hakları saklıdır.</div></footer>
+</body>
+</html>

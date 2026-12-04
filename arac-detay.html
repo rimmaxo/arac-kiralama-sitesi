@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Araç Detayı | Yolcu</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">YOLCU<span>.</span></a>
+      <nav>
+        <a href="index.html">Araç Filosu</a>
+        <a href="arac-detay.html" class="active">Araç Detayı</a>
+        <a href="kiralama.html">Kiralama Formu</a>
+        <a href="fiyatlar.html">Fiyat Tablosu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <p class="eyebrow">ARAÇ BİLGİLERİ</p>
+    <h1 id="detail-heading">Araç Detayı</h1>
+    <p id="detail-intro" class="lead">İncelemek istediğiniz aracı araç filosundan seçebilirsiniz.</p>
+
+    <section id="choose-car" class="choose-panel">
+      <h2>Hangi aracı incelemek istersiniz?</h2>
+      <p>İncelemek istediğiniz aracı seçerek teknik özelliklerini görüntüleyin.</p>
+      <div class="car-list" id="car-list"></div>
+      <a class="text-link" href="index.html">Filtreli araç filosuna git</a>
+    </section>
+
+    <section id="car-detail" class="detail-layout" hidden>
+      <div class="detail-image-box">
+        <img id="detail-image" class="detail-image" src="" alt="">
+      </div>
+      <div class="detail-content">
+        <p class="eyebrow">TEKNİK ÖZELLİKLER</p>
+        <h2 id="car-name"></h2>
+        <p id="car-description" class="lead"></p>
+        <p id="detail-status" class="availability detail-status">Durum: <strong>Müsait</strong></p>
+        <div id="spec-grid" class="spec-grid"></div>
+        <div class="detail-actions">
+          <a id="rent-link" class="button" href="kiralama.html">Bu Aracı Kirala</a>
+          <a class="button button-light" href="index.html">Diğer Araçlar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container">© 2026 Yolcu Araç Kiralama. Tüm hakları saklıdır.</div></footer>
+</body>
+</html>
