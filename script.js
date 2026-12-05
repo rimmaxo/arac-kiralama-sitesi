@@ -299,6 +299,7 @@ const filterPanel = document.getElementById("filter-panel");
 if (filterPanel && carListEl) {
   const minPriceInput = document.getElementById("filter-min-price");
   const priceInput = document.getElementById("filter-price");
+  const rangeTrack = document.getElementById("range-track");
   const sortSelect = document.getElementById("sort-select");
 
   function addCheckboxList(containerId, prop, suffix) {
@@ -366,12 +367,25 @@ if (filterPanel && carListEl) {
     let maxPrice = Number(priceInput.value);
 
     if (minPrice > maxPrice) {
-      minPrice = maxPrice;
-      minPriceInput.value = minPrice;
+      if (this === minPriceInput) {
+        minPrice = maxPrice;
+        minPriceInput.value = minPrice;
+      } else {
+        maxPrice = minPrice;
+        priceInput.value = maxPrice;
+      }
     }
 
-    document.getElementById("price-min-label").textContent = "En az " + formatPrice(minPrice);
-    document.getElementById("price-max-label").textContent = "En fazla " + formatPrice(maxPrice);
+    minPriceInput.style.zIndex = minPrice > maxP - 100 ? 4 : 3;
+    priceInput.style.zIndex = 3;
+
+    const leftPercent = ((minPrice - minP) / (maxP - minP)) * 100;
+    const rightPercent = ((maxPrice - minP) / (maxP - minP)) * 100;
+    rangeTrack.style.background =
+      "linear-gradient(to right, #e3e7eb " + leftPercent + "%, #d8872d " + leftPercent + "%, #d8872d " + rightPercent + "%, #e3e7eb " + rightPercent + "%)";
+
+    document.getElementById("price-min-label").textContent = formatPrice(minPrice);
+    document.getElementById("price-max-label").textContent = formatPrice(maxPrice);
 
     const filtered = carList.filter(function (c) {
       return (gears.length === 0 || gears.includes(c.gear)) &&
