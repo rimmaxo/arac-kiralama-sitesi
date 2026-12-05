@@ -230,7 +230,6 @@ h2 {
 .rental-form input[type="email"],
 .rental-form input[type="tel"],
 .rental-form input[type="date"],
-.rental-form select,
 .rental-form textarea {
   width: 100%;
   border: 1px solid #d8e0e7;
@@ -333,11 +332,6 @@ h2 {
   font-weight: 700;
   white-space: nowrap;
 }
-.rental-form select option {
-  font-weight: 400;
-  color: #203140;
-  background: #fff;
-}
 .rental-form textarea {
   resize: none;
   height: 92px;
@@ -369,7 +363,6 @@ h2 {
 .rental-form input[type="email"]:hover,
 .rental-form input[type="tel"]:hover,
 .rental-form input[type="date"]:hover,
-.rental-form select:hover,
 .rental-form textarea:hover {
   border-color: #c2cdd7;
   background-color: #fff;
@@ -378,7 +371,6 @@ h2 {
 .rental-form input[type="email"]:focus,
 .rental-form input[type="tel"]:focus,
 .rental-form input[type="date"]:focus,
-.rental-form select:focus,
 .rental-form textarea:focus {
   outline: none;
   background-color: #fff;
