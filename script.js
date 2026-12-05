@@ -44,7 +44,6 @@ function findCar(id) {
   return null;
 }
 
-// Yatay araç kartı HTML
 function createCarCard(car) {
   const fullName = car.brand + " " + car.model;
   return '<article class="car-card" data-id="' + car.id + '">' +
@@ -62,7 +61,6 @@ function createCarCard(car) {
 const carListEl = document.getElementById("car-list");
 if (carListEl) carListEl.innerHTML = carList.map(createCarCard).join("");
 
-// Fiyat tablosu
 const priceTableBody = document.getElementById("price-table-body");
 if (priceTableBody) {
   priceTableBody.innerHTML = carList.map(function (c) {
@@ -72,10 +70,8 @@ if (priceTableBody) {
   }).join("");
 }
 
-// URL parametresi ile seçilen araç
 const selectedCar = findCar(new URLSearchParams(window.location.search).get("car"));
 
-// Araç detayı sayfası
 const chooseCar = document.getElementById("choose-car");
 const carDetail = document.getElementById("car-detail");
 if (chooseCar && carDetail && selectedCar) {
@@ -100,7 +96,6 @@ if (chooseCar && carDetail && selectedCar) {
   specs.forEach(function (s) { specGrid.innerHTML += "<div><span>" + s[0] + "</span><strong>" + s[1] + "</strong></div>"; });
 }
 
-// Kiralama formundaki  araç seçim listesi 
 const carSelect = document.getElementById("car-select");
 const carDropdown = document.getElementById("car-dropdown");
 const carDropdownBtn = document.getElementById("car-dropdown-btn");
@@ -155,7 +150,6 @@ if (carDropdownBtn && carDropdownList) {
   });
 }
 
-// Durum etiketleri ve kiralama butonları güncelle
 function updateCarStatuses() {
   const statuses = getRentalStatuses();
 
@@ -207,7 +201,6 @@ document.querySelectorAll("[data-return-car]").forEach(function (btn) {
 window.addEventListener("storage", updateCarStatuses);
 updateCarStatuses();
 
-// Kiralama formu doğrulama ve kayıt
 const rentalForm = document.getElementById("rental-form");
 if (rentalForm) {
   const startDate = document.getElementById("start-date");
@@ -302,9 +295,9 @@ if (rentalForm) {
   });
 }
 
-// Araç filosu: sol filtreler ve sıralama
 const filterPanel = document.getElementById("filter-panel");
 if (filterPanel && carListEl) {
+  const minPriceInput = document.getElementById("filter-min-price");
   const priceInput = document.getElementById("filter-price");
   const sortSelect = document.getElementById("sort-select");
 
@@ -342,11 +335,15 @@ if (filterPanel && carListEl) {
     if (c.price < minP) minP = c.price;
     if (c.price > maxP) maxP = c.price;
   });
+  minPriceInput.min = minP;
+  minPriceInput.max = maxP;
+  minPriceInput.step = 50;
+  minPriceInput.value = minP;
+
   priceInput.min = minP;
   priceInput.max = maxP;
   priceInput.step = 50;
   priceInput.value = maxP;
-  document.getElementById("price-min-label").textContent = formatPrice(minP);
 
   function getChecked(name) {
     const list = [];
@@ -365,7 +362,15 @@ if (filterPanel && carListEl) {
     });
 
     const models = getChecked("model");
-    const maxPrice = Number(priceInput.value);
+    let minPrice = Number(minPriceInput.value);
+    let maxPrice = Number(priceInput.value);
+
+    if (minPrice > maxPrice) {
+      minPrice = maxPrice;
+      minPriceInput.value = minPrice;
+    }
+
+    document.getElementById("price-min-label").textContent = "En az " + formatPrice(minPrice);
     document.getElementById("price-max-label").textContent = "En fazla " + formatPrice(maxPrice);
 
     const filtered = carList.filter(function (c) {
@@ -374,7 +379,7 @@ if (filterPanel && carListEl) {
         (seats.length === 0 || seats.includes(String(c.seats))) &&
         (brands.length === 0 || brands.includes(c.brand)) &&
         (models.length === 0 || models.includes(c.model)) &&
-        c.price <= maxPrice;
+        c.price >= minPrice && c.price <= maxPrice;
     });
 
     if (sortSelect.value === "price-asc") filtered.sort(function (a, b) { return a.price - b.price; });
@@ -387,6 +392,7 @@ if (filterPanel && carListEl) {
   }
 
   filterPanel.addEventListener("change", applyFilters);
+  minPriceInput.addEventListener("input", applyFilters);
   priceInput.addEventListener("input", applyFilters);
   sortSelect.addEventListener("change", applyFilters);
 
@@ -401,6 +407,7 @@ if (filterPanel && carListEl) {
 
   document.getElementById("reset-filters").addEventListener("click", function () {
     filterPanel.querySelectorAll('input[type="checkbox"]').forEach(function (el) { el.checked = false; });
+    minPriceInput.value = minP;
     priceInput.value = maxP;
     applyFilters();
   });
