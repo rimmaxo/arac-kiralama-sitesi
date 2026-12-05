@@ -298,7 +298,7 @@ if (rentalForm) {
     rentalForm.reset();
     updateDateLimits();
     updateCarStatuses();
-    showMessage("Teşekkürler " + name + "! " + chosen.brand + " " + chosen.model + " için " + days + " günlük demo kiralama kaydı bu tarayıcıda oluşturuldu. Bu site şu anda çevrimiçi bir rezervasyon sunucusuna bağlı değildir.", false);
+    showMessage("Teşekkürler " + name + "! " + chosen.brand + " " + chosen.model + " için " + days + " günlük kiralama kaydı oluşturuldu.", false);
   });
 }
 
